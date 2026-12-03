@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنجازي | الحادي عشر العلمي</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#f3f5fb;
+color:#202b43;
+font-family:Tahoma,Arial,sans-serif;
+}
+
+header{
+background:linear-gradient(135deg,#172554,#496bd0);
+color:white;
+padding:28px 18px;
+border-radius:0 0 28px 28px;
+}
+
+.container{
+max-width:950px;
+margin:auto;
+padding:18px;
+}
+
+h1{margin:8px 0;font-size:27px}
+.muted{color:#8994a9;font-size:12px}
+header .muted{color:#d9e2ff}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin-top:22px;
+}
+
+.stat{
+background:#ffffff20;
+padding:13px 5px;
+border-radius:14px;
+text-align:center;
+}
+
+.stat strong{
+display:block;
+font-size:23px;
+margin-bottom:5px;
+}
+
+.progress{
+height:10px;
+background:#e5e9f2;
+border-radius:20px;
+overflow:hidden;
+margin:9px 0;
+}
+
+.bar{
+height:100%;
+width:0%;
+border-radius:20px;
+transition:.35s;
+background:linear-gradient(90deg,#19b987,#50dfad);
+}
+
+.overall{
+margin-top:18px;
+background:#ffffff18;
+padding:13px;
+border-radius:14px;
+}
+
+.search{
+width:100%;
+padding:15px;
+border:1px solid #e0e5ef;
+border-radius:13px;
+font-size:15px;
+margin:18px 0;
+outline:none;
+}
+
+.search:focus{border-color:#496bd0}
+
+.tabs{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding-bottom:12px;
+}
+
+.tab{
+border:0;
+background:white;
+padding:12px 15px;
+border-radius:12px;
+white-space:nowrap;
+color:#334;
+cursor:pointer;
+font-size:13px;
+}
+
+.tab.active{
+background:#263f80;
+color:white;
+}
+
+.subject{
+background:white;
+border-radius:17px;
+margin:13px 0;
+padding:17px;
+box-shadow:0 3px 15px #1725540a;
+border-right:5px solid var(--color);
+}
+
+.subject-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+.subject h3{margin:0;font-size:17px}
+
+.subject-percent{
+color:var(--color);
+font-weight:bold;
+font-size:14px;
+}
+
+.unit{
+margin-top:20px;
+padding:12px;
+background:var(--light);
+border-radius:11px;
+color:var(--color);
+font-weight:bold;
+font-size:14px;
+}
+
+.unit-info{
+display:flex;
+justify-content:space-between;
+font-size:12px;
+color:#78859c;
+margin-top:10px;
+}
+
+.unit-bar{
+height:7px;
+background:#edf0f5;
+border-radius:20px;
+overflow:hidden;
+margin:7px 0 10px;
+}
+
+.unit-fill{
+height:100%;
+background:var(--color);
+border-radius:20px;
+transition:.3s;
+}
+
+.lesson{
+display:flex;
+align-items:center;
+gap:11px;
+padding:13px 4px;
+border-bottom:1px solid #edf0f5;
+cursor:pointer;
+}
+
+.lesson:last-child{border:0}
+
+.lesson input{
+width:21px;
+height:21px;
+accent-color:var(--color);
+flex-shrink:0;
+cursor:pointer;
+}
+
+.lesson span{
+flex:1;
+font-size:13px;
+}
+
+.lesson.done span{
+text-decoration:line-through;
+color:#9aa3b3;
+}
+
+.lesson.done{
+background:#fafffd;
+}
+
+.subject-total{
+margin-top:15px;
+padding:12px;
+background:var(--light);
+border-radius:10px;
+font-size:13px;
+color:var(--color);
+font-weight:bold;
+}
+
+.complete{
+color:#0b9c70;
+font-weight:bold;
+}
+
+.reset{
+border:0;
+background:#fff0f0;
+color:#d44;
+padding:13px;
+border-radius:11px;
+margin:18px 0;
+width:100%;
+font-size:14px;
+}
+
+.empty{
+background:white;
+padding:20px;
+border-radius:14px;
+text-align:center;
+}
+
+footer{
+text-align:center;
+color:#929caf;
+font-size:12px;
+padding:25px;
+}
+
+@media(max-width:450px){
+h1{font-size:23px}
+.stats strong{font-size:20px}
+.subject{padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+
+<div>📚 إنجازي الدراسي</div>
+<h1>الحادي عشر العلمي</h1>
+<div class="muted">الكويت • الفصل الدراسي الأول • 2026–2027</div>
+
+<div class="stats">
+<div class="stat">
+<strong id="total">0</strong>
+<small>إجمالي الدروس</small>
+</div>
+
+<div class="stat">
+<strong id="finished">0</strong>
+<small>دروس مكتملة</small>
+</div>
+
+<div class="stat">
+<strong id="percent">0%</strong>
+<small>نسبة الإنجاز</small>
+</div>
+</div>
+
+<div class="overall">
+<div style="display:flex;justify-content:space-between">
+<strong>🏆 إنجازك الكلي</strong>
+<strong id="overallPercent">0%</strong>
+</div>
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+<div class="muted" id="overallText">ابدأ رحلتك نحو الإنجاز!</div>
+</div>
+
+</div>
+</header>
+
+<main class="container">
+
+<input class="search" id="search"
+placeholder="🔍 ابحث عن مادة أو درس...">
+
+<div class="tabs" id="tabs"></div>
+
+<div id="content"></div>
+
+<button class="reset" onclick="resetAll()">
+🗑️ إعادة ضبط جميع الإنجازات
+</button>
+
+</main>
+
+<footer>
+إنجازي • كل درس تنهيه هو خطوة نحو هدفك ❤️
+</footer>
+
+<script>
+
+const subjects=[
+
+{
+name:"الرياضيات",icon:"📐",color:"#4776d0",light:"#edf3ff",
+units:[
+{name:"الأعداد الحقيقية",lessons:[
+"الجذور والتعبيرات الجذرية",
+"الأسس النسبية",
+"حل المعادلات"
+]},
+{name:"الدوال الحقيقية",lessons:[
+"مجال الدالة",
+"الدوال التربيعية ونمذجتها",
+"الدوال التربيعية والقطوع المكافئة",
+"مقارنة بين صورة معادلة الدالة التربيعية بدلالة إحداثيات رأس المنحنى والصورة العامة",
+"المعكوسات ودوال الجذر التربيعي",
+"حل المتباينات"
+]},
+{name:"الأنماط والجبر والدوال",lessons:[
+"المعادلات الأسية واللوغاريتمية"
+]},
+{name:"تحليل البيانات والاحتمال",lessons:[
+"القاعدة التجريبية",
+"القيمة المعيارية"
+]}
+]},
+
+{
+name:"الفيزياء",icon:"⚡",color:"#e39a24",light:"#fff6e6",
+units:[
+{name:"الحركة",lessons:[
+"الكميات العددية والكميات المتجهة",
+"تحليل المتجهات",
+"حركة القذيفة",
+"وصف الحركة الدائرية",
+"القوة الجاذبة المركزية",
+"القوة الطاردة المركزية"
+]},
+{name:"المادة والحرارة",lessons:[
+"مركز الثقل",
+"مركز الكتلة",
+"تحديد موضع مركز الكتلة أو مركز الثقل",
+"انقلاب الأجسام",
+"الاتزان (الثبات)",
+"مركز ثقل جسم الإنسان",
+"مسارات الأقمار الصناعية"
+]}
+]},
+
+{
+name:"الكيمياء",icon:"🧪",color:"#16a879",light:"#e9faf3",
+units:[
+{name:"الإلكترونات في الذرة",lessons:[
+"الأفلاك الجزيئية",
+"الأفلاك المهجنة"
+]},
+{name:"المحاليل - القسم الأول",lessons:[
+"الماء كمذيب قوي",
+"المحاليل المائية",
+"الأنظمة المائية غير المتجانسة"
+]},
+{name:"المحاليل - القسم الثاني",lessons:[
+"التفاعلات في المحاليل المائية",
+"العوامل المؤثرة على الذوبانية في المحاليل",
+"تركيب المحاليل",
+"الحسابات المتعلقة بالخواص المجمعة للمحاليل"
+]},
+{name:"الكيمياء الحرارية",lessons:[
+"التغيرات الحرارية"
+]}
+]},
+
+{
+name:"الأحياء",icon:"🌱",color:"#249b65",light:"#eaf8ef",
+units:[
+{name:"علم النبات",lessons:[
+"تركيب النباتات",
+"التغذية في النباتات",
+"النقل في النباتات",
+"نمو النباتات",
+"التكاثر الجنسي في النباتات (1)",
+"التكاثر الجنسي في النباتات (2)",
+"التكاثر اللاجنسي في النباتات"
+]},
+{name:"علم الوراثة",lessons:[
+"الأنماط الوراثية",
+"مبادئ علم الوراثة",
+"دراسة توارث الصفات في الإنسان",
+"ارتباط الجينات (الارتباط والعبور)",
+"الوراثة والجنس"
+]}
+]},
+
+{
+name:"الجيولوجيا",icon:"🌍",color:"#ad7950",light:"#f8f0e9",
+units:[
+{name:"الكون والأرض",lessons:[
+"علم الأرض (الجيولوجيا)",
+"نشأة الكون",
+"المجرات ودورة حياة النجم",
+"نشأة المجموعة الشمسية"
+]},
+{name:"مواد الأرض - المعادن",lessons:[
+"المعادن",
+"الخواص الفيزيائية للمعادن",
+"الخواص الكيميائية للمعادن",
+"الشكل البلوري للمعادن",
+"الأحجار الكريمة"
+]},
+{name:"مواد الأرض - الصخور",lessons:[
+"تكوّن الصخور النارية",
+"تركيب الصخور النارية",
+"منشأ الصخور الرسوبية",
+"التراكيب الأولية للصخور الرسوبية",
+"بيئات الصخور الرسوبية واستخداماتها",
+"التحول",
+"أنسجة الصخور المتحولة"
+]},
+{name:"العمليات التي تغير تضاريس الأرض",lessons:[
+"دور التحرك الكتلي",
+"العوامل والمحفزات المتحكمة بالتحرك الكتلي",
+"تصنيف عمليات التحرك الكتلي"
+]}
+]},
+
+{
+name:"اللغة العربية",icon:"📖",color:"#9270c9",light:"#f3effb",units:[]
+},
+{
+name:"اللغة الإنجليزية",icon:"🇬🇧",color:"#4776b8",light:"#edf3fc",units:[]
+},
+{
+name:"التربية الإسلامية",icon:"☪️",color:"#179c9a",light:"#e8f8f7",units:[]
+},
+{
+name:"القرآن الكريم",icon:"📗",color:"#31965a",light:"#edf8ef",units:[]
+},
+{
+name:"تقنية المعلومات",icon:"💻",color:"#7782a7",light:"#eff1f8",units:[]
+}
+
+];
+
+let active=0;
+
+let completed={};
+
+try{
+completed=JSON.parse(localStorage.getItem("studyDone")||"{}");
+}catch(e){
+completed={};
+}
+
+const tabs=document.getElementById("tabs");
+const content=document.getElementById("content");
+
+function key(s,u,l){
+return s+"|"+u+"|"+l;
+}
+
+function save(){
+localStorage.setItem("studyDone",JSON.stringify(completed));
+}
+
+function allLessons(){
+return subjects.flatMap(s=>
+s.units.flatMap(u=>
+u.lessons.map(l=>key(s.name,u.name,l))
+));
+}
+
+function getProgress(lessons){
+let done=lessons.filter(k=>completed[k]).length;
+return {
+done,
+total:lessons.length,
+percent:lessons.length?
+Math.round(done/lessons.length*100):0
+};
+}
+
+function update(){
+
+let all=allLessons();
+let p=getProgress(all);
+
+document.getElementById("total").textContent=p.total;
+document.getElementById("finished").textContent=p.done;
+document.getElementById("percent").textContent=p.percent+"%";
+document.getElementById("overallPercent").textContent=p.percent+"%";
+document.getElementById("bar").style.width=p.percent+"%";
+
+document.getElementById("overallText").textContent=
+p.percent===100?"🎉 مبروك! أكملت جميع الدروس!":
+p.done+" من "+p.total+" دروس مكتملة";
+}
+
+function renderTabs(){
+
+tabs.innerHTML="";
+
+subjects.forEach((s,i)=>{
+
+let b=document.createElement("button");
+
+b.className="tab "+(active===i?"active":"");
+b.textContent=s.icon+" "+s.name;
+
+b.onclick=()=>{
+active=i;
+renderTabs();
+render();
+};
+
+tabs.appendChild(b);
+
+});
+}
+
+function render(){
+
+let s=subjects[active];
+let q=document.getElementById("search").value.trim().toLowerCase();
+
+let html="";
+
+let subjectLessons=s.units.flatMap(u=>
+u.lessons.map(l=>key(s.name,u.name,l))
+);
+
+let sp=getProgress(subjectLessons);
+
+s.units.forEach(u=>{
+
+let lessons=u.lessons.filter(l=>
+(s.name+" "+u.name+" "+l).toLowerCase().includes(q)
+);
+
+if(q&&!lessons.length)return;
+
+let unitKeys=u.lessons.map(l=>key(s.name,u.name,l));
+let up=getProgress(unitKeys);
+
+html+=`
+<section class="subject"
+style="--color:${s.color};--light:${s.light}">
+
+<div class="unit">${u.name}</div>
+
+<div class="unit-info">
+<span>إنجاز الوحدة</span>
+<strong>${up.done} / ${up.total} (${up.percent}%)</strong>
+</div>
+
+<div class="unit-bar">
+<div class="unit-fill" style="width:${up.percent}%"></div>
+</div>
+`;
+
+lessons.forEach(l=>{
+
+let k=key(s.name,u.name,l);
+let yes=!!completed[k];
+
+html+=`
+<label class="lesson ${yes?"done":""}">
+<input type="checkbox"
+${yes?"checked":""}
+data-key="${encodeURIComponent(k)}">
+<span>${l}</span>
+${yes?'<small class="complete">✓</small>':''}
+</label>
+`;
+
+});
+
+html+="</section>";
+
+});
+
+if(!s.units.length){
+
+html=`
+<div class="empty">
+<h3>${s.icon} ${s.name}</h3>
+<p class="muted">
+لم تتم إضافة قائمة الدروس الموثقة لهذه المادة بعد.
+</p>
+</div>
+`;
+
+}
+
+if(!html){
+html='<p class="muted">لا توجد نتائج مطابقة.</p>';
+}
+
+let heading=`
+<section class="subject"
+style="--color:${s.color};--light:${s.light}">
+
+<div class="subject-head">
+<h3>${s.icon} ${s.name}</h3>
+<strong class="subject-percent">
+${sp.percent}%
+</strong>
+</div>
+
+<div class="progress">
+<div class="bar"
+style="width:${sp.percent}%;background:${s.color}">
+</div>
+</div>
+
+<div class="subject-total">
+${sp.percent===100&&sp.total>0?
+"🏆 أحسنت! أكملت المادة بالكامل":
+"إنجاز المادة: "+sp.done+" من "+sp.total+" درس"}
+</div>
+</section>
+`;
+
+content.innerHTML=heading+html;
+
+content.querySelectorAll("input").forEach(input=>{
+
+input.onchange=()=>{
+
+let k=decodeURIComponent(input.dataset.key);
+
+if(input.checked){
+completed[k]=true;
+}else{
+delete completed[k];
+}
+
+save();
+render();
+update();
+
+};
+
+});
+
+}
+
+function resetAll(){
+
+if(confirm("متأكد تبي تمسح كل إنجازاتك؟")){
+
+completed={};
+save();
+render();
+update();
+
+}
+
+}
+
+document.getElementById("search").addEventListener("input",()=>{
+render();
+});
+
+renderTabs();
+render();
+update();
+
+</script>
+</body>
+</html>
